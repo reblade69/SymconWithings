@@ -1,0 +1,23 @@
+{
+    "elements": [
+        { "type": "Label", "caption": "Withings-App von developer.withings.com (Redirect-URL = Symcon-Connect-Adresse + Webhook)" },
+        { "type": "ValidationTextBox", "name": "ClientID", "caption": "Client-ID" },
+        { "type": "PasswordTextBox", "name": "ClientSecret", "caption": "Secret" },
+        { "type": "ValidationTextBox", "name": "Hook", "caption": "Webhook" },
+        { "type": "ValidationTextBox", "name": "CallbackURL", "caption": "Callback-URL für Meldungen (leer = Connect-Adresse + Webhook)", "width": "600px" },
+        {
+            "type": "List", "name": "Persons", "caption": "Personen", "add": true, "delete": true, "rowCount": 6,
+            "columns": [
+                { "caption": "Name", "name": "Name", "width": "200px", "add": "", "edit": { "type": "ValidationTextBox" } },
+                { "caption": "Zusätzlich schreiben in Variable (optional)", "name": "VariableID", "width": "auto", "add": 0, "edit": { "type": "SelectVariable" } }
+            ]
+        }
+    ],
+    "actions": [
+        { "type": "Button", "caption": "Anmeldung erneuern und Abos prüfen", "onClick": "WSS_Renew($id);" }
+    ],
+    "status": [
+        { "code": 102, "icon": "active", "caption": "Aktiv" },
+        { "code": 104, "icon": "inactive", "caption": "Client-ID oder Secret fehlt" }
+    ]
+}

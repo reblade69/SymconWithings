@@ -1,0 +1,11 @@
+{
+    "id": "{111C00D9-B85F-4311-9AD0-39881FC3A8FB}",
+    "name": "WithingsSleep",
+    "type": 3,
+    "vendor": "Withings",
+    "aliases": ["Withings Sleep (Bett-Erkennung)"],
+    "parentRequirements": [],
+    "childRequirements": [],
+    "implemented": [],
+    "prefix": "WSS"
+}
