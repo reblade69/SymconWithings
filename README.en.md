@@ -92,6 +92,7 @@ Rollback: delete the instance, point `/hook/withings` back to the script in WebH
 
 | Version | Change |
 |---|---|
+| 1.1.1 | Fixed: Symcon did not load version 1.1 because of a missing entry in `module.json`. |
 | 1.1 | Requires Symcon 8.1. The webhook is registered with the Symcon function intended for it; the module no longer changes WebHook Control itself. Logins and variables are kept. Update via **Modules**, do not replace the files by hand. |
 | 1.0 | First version |
 
