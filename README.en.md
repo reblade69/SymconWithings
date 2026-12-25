@@ -88,6 +88,12 @@ Rollback: point `/hook/withings` back to the script in WebHook Control and re-en
 - "Abo … fehlgeschlagen": is the callback URL reachable from outside and does it answer `HEAD` with 200?
 - "Meldung für unbekannten Withings-Benutzer": the person is not (or no longer) logged in.
 
+## Origin
+
+This module was developed by Reblade together with **Claude** (AI assistant by Anthropic).
+Concept, testing on a real system and release are Reblade's; large parts of the code and documentation
+were written by Claude.
+
 ## Disclaimer
 
 Use this module **at your own risk**. The software is provided "as is", **without warranty of any
