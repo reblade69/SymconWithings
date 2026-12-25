@@ -53,6 +53,8 @@ Withings schickt die Ereignisse „ins Bett“ (appli 50) und „aus dem Bett“
 
 ## Installation in Symcon
 
+> **Wichtig:** Vor der Installation ein Backup des Symcon-Systems anlegen.
+
 1. Konsole öffnen → **Kern Instanzen → Modules → Hinzufügen**
 2. Adresse eintragen: `https://github.com/reblade69/SymconWithings`
 3. Instanz anlegen: **Objekt hinzufügen → Instanz → „Withings Sleep (Bett-Erkennung)“**
