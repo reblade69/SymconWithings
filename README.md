@@ -21,7 +21,8 @@ Withings schickt die Ereignisse „ins Bett“ (appli 50) und „aus dem Bett“
 9. [Withings verlangt HEAD: Relais](#withings-verlangt-head-relais)
 10. [Umstieg vom Skript](#umstieg-vom-skript)
 11. [Fehlersuche](#fehlersuche)
-12. [Haftungsausschluss](#haftungsausschluss)
+12. [Entstehung](#entstehung)
+13. [Haftungsausschluss](#haftungsausschluss)
 
 ---
 
@@ -138,6 +139,12 @@ Zurück: im WebHook Control `/hook/withings` wieder auf das Skript stellen und d
 - „Token-Fehler“ im Status: Secret prüfen oder Person neu anmelden.
 - „Abo … fehlgeschlagen“: Callback-URL von außen erreichbar? Antwortet sie auf `HEAD` mit 200?
 - „Meldung für unbekannten Withings-Benutzer“: Person ist nicht (mehr) angemeldet.
+
+## Entstehung
+
+Dieses Modul wurde von Reblade gemeinsam mit **Claude** (KI-Assistent von Anthropic) entwickelt.
+Konzept, Tests auf dem eigenen System und Freigabe liegen bei Reblade; große Teile des Codes und der
+Dokumentation hat Claude geschrieben.
 
 ## Haftungsausschluss
 
