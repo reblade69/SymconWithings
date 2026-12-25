@@ -21,8 +21,9 @@ Withings schickt die Ereignisse „ins Bett“ (appli 50) und „aus dem Bett“
 9. [Withings verlangt HEAD: Relais](#withings-verlangt-head-relais)
 10. [Umstieg vom Skript](#umstieg-vom-skript)
 11. [Fehlersuche](#fehlersuche)
-12. [Entstehung](#entstehung)
-13. [Haftungsausschluss](#haftungsausschluss)
+12. [Änderungen](#änderungen)
+13. [Entstehung](#entstehung)
+14. [Haftungsausschluss](#haftungsausschluss)
 
 ---
 
@@ -34,11 +35,11 @@ Withings schickt die Ereignisse „ins Bett“ (appli 50) und „aus dem Bett“
 - Anmeldung (OAuth2) per Link im Browser, Tokens werden automatisch erneuert
 - Täglich: Zugang erneuern und Abos bei Withings prüfen/neu anlegen
 - Ältere, verspätet eintreffende Meldungen werden ignoriert
-- Webhook wird automatisch im WebHook Control eingetragen
+- Webhook wird automatisch angemeldet
 
 ## Voraussetzungen
 
-- IP-Symcon ab 6.0
+- IP-Symcon ab 8.1
 - **Symcon Connect** aktiv (für die Anmelde-Rückleitung von Withings)
 - Withings Sleep / Sleep Analyzer, eingerichtet in der Withings-App
 - Ein kostenloses Entwicklerkonto auf [developer.withings.com](https://developer.withings.com)
@@ -56,14 +57,14 @@ Withings schickt die Ereignisse „ins Bett“ (appli 50) und „aus dem Bett“
 2. Adresse eintragen: `https://github.com/reblade69/SymconWithings`
 3. Instanz anlegen: **Objekt hinzufügen → Instanz → „Withings Sleep (Bett-Erkennung)“**
 
-Update: in **Modules** beim Eintrag auf „Aktualisieren“ klicken.
+Update: in **Modules** beim Eintrag auf „Aktualisieren“ klicken. Die Dateien nicht von Hand austauschen, sonst lädt Symcon das Modul nicht richtig neu.
 
 ## Einstellungen der Instanz
 
 | Feld | Bedeutung |
 |---|---|
 | Client-ID / Secret | aus der Withings-App |
-| Webhook | Standard `/hook/withings` |
+| Webhook | Standard `/hook/withings`. Die Adresse darf kein anderes Modul oder Skript benutzen |
 | Callback-URL für Meldungen | leer = Connect-Adresse + Webhook. Bei Relais dessen Adresse, z. B. `https://withings.example.com/` |
 | Personen | Name je Person. Mehrere Zeilen mit gleichem Namen = mehrere Zusatzvariablen für dieselbe Person |
 
@@ -131,7 +132,7 @@ Wer bisher das Skript „Withings Sleep (direkt)“ nutzt, muss sich nicht neu a
    `WSS_ImportState(<InstanzID>, GetValueString(<VariablenID>));`
 3. Die Instanz übernimmt beim Übernehmen der Einstellungen den Webhook `/hook/withings`. Den Wochen-Timer des Skripts deaktivieren.
 
-Zurück: im WebHook Control `/hook/withings` wieder auf das Skript stellen und dessen Timer aktivieren.
+Zurück: die Instanz löschen, im WebHook Control `/hook/withings` wieder auf das Skript stellen und dessen Timer aktivieren.
 
 ## Fehlersuche
 
@@ -139,6 +140,13 @@ Zurück: im WebHook Control `/hook/withings` wieder auf das Skript stellen und d
 - „Token-Fehler“ im Status: Secret prüfen oder Person neu anmelden.
 - „Abo … fehlgeschlagen“: Callback-URL von außen erreichbar? Antwortet sie auf `HEAD` mit 200?
 - „Meldung für unbekannten Withings-Benutzer“: Person ist nicht (mehr) angemeldet.
+
+## Änderungen
+
+| Version | Änderung |
+|---|---|
+| 1.1 | Benötigt Symcon 8.1. Der Webhook wird über die dafür vorgesehene Symcon-Funktion angemeldet, das Modul ändert das WebHook Control nicht mehr selbst. Anmeldungen und Variablen bleiben erhalten. |
+| 1.0 | Erste Version |
 
 ## Entstehung
 

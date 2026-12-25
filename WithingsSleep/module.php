@@ -9,15 +9,14 @@ declare(strict_types=1);
  * per Webhook an Symcon. Pro Person setzt das Modul eine eigene
  * Variable "Im Bett" und auf Wunsch weitere vorhandene Variablen.
  */
-class WithingsSleep extends IPSModule
+class WithingsSleep extends IPSModuleStrict
 {
-    private const WEBHOOK_GUID = '{015A6EB8-D6E5-4B93-B496-0D3F77AE9FE1}';
     private const CONNECT_GUID = '{9486D575-BE8C-4ED8-B5B5-20930E26DE6F}';
     private const API = 'https://wbsapi.withings.net';
     private const SCOPE = 'user.info,user.activity,user.sleepevents';
     private const APPLIS = [50, 51];
 
-    public function Create()
+    public function Create(): void
     {
         parent::Create();
         $this->RegisterPropertyString('ClientID', '');
@@ -30,31 +29,22 @@ class WithingsSleep extends IPSModule
         $this->RegisterTimer('Renew', 0, 'WSS_Renew($_IPS[\'TARGET\']);');
     }
 
-    public function ApplyChanges()
+    public function ApplyChanges(): void
     {
         parent::ApplyChanges();
-        $this->RegisterMessage(0, IPS_KERNELSTARTED);
 
         $pos = 1;
         foreach ($this->persons() as $key => $p) {
             $this->RegisterVariableBoolean($this->ident($key), 'Im Bett ' . $p['name'], '', $pos++);
         }
-        if (IPS_GetKernelRunlevel() == KR_READY) {
-            $this->registerHook($this->ReadPropertyString('Hook'));
-        }
+        // Symcon ergänzt „/hook/“ selbst. Eine frühere Adresse bleibt bis zum Neustart angemeldet (UnregisterHook gibt es erst ab 9.0).
+        $this->RegisterHook(preg_replace('#^/?hook/#', '', $this->ReadPropertyString('Hook')));
         $ok = $this->ReadPropertyString('ClientID') !== '' && $this->ReadPropertyString('ClientSecret') !== '';
         $this->SetStatus($ok ? 102 : 104);
         $this->SetTimerInterval('Renew', $ok ? 24 * 3600 * 1000 : 0);
     }
 
-    public function MessageSink($TimeStamp, $SenderID, $Message, $Data)
-    {
-        if ($Message == IPS_KERNELSTARTED) {
-            $this->registerHook($this->ReadPropertyString('Hook'));
-        }
-    }
-
-    public function GetConfigurationForm()
+    public function GetConfigurationForm(): string
     {
         $form = json_decode(file_get_contents(__DIR__ . '/form.json'), true);
         $s = $this->state();
@@ -82,7 +72,7 @@ class WithingsSleep extends IPSModule
     }
 
     /** Zugang erneuern und Abos prüfen (läuft täglich automatisch). */
-    public function Renew()
+    public function Renew(): void
     {
         $this->locked(function () {
             $s = $this->state();
@@ -100,7 +90,7 @@ class WithingsSleep extends IPSModule
      * Zustand aus dem früheren Skript übernehmen (Inhalt der Variable
      * "Withings Zustand (intern)"), damit keine neue Anmeldung nötig ist.
      */
-    public function ImportState(string $Json)
+    public function ImportState(string $Json): void
     {
         $in = json_decode($Json, true);
         if (!is_array($in) || empty($in['token'])) {
@@ -121,7 +111,7 @@ class WithingsSleep extends IPSModule
     // ------------------------------------------------------------------
     // Webhook
 
-    protected function ProcessHookData()
+    protected function ProcessHookData(): void
     {
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'HEAD') {
             return; // Prüfung durch Withings: 200 ohne Inhalt
@@ -397,28 +387,5 @@ class WithingsSleep extends IPSModule
             }
         }
         return $ok;
-    }
-
-    private function registerHook(string $hook)
-    {
-        $ids = IPS_GetInstanceListByModuleID(self::WEBHOOK_GUID);
-        if (count($ids) == 0) {
-            return;
-        }
-        $hooks = json_decode(IPS_GetProperty($ids[0], 'Hooks'), true) ?: [];
-        foreach ($hooks as $i => $h) {
-            if ($h['Hook'] == $hook) {
-                if ($h['TargetID'] == $this->InstanceID) {
-                    return;
-                }
-                $hooks[$i]['TargetID'] = $this->InstanceID;
-                IPS_SetProperty($ids[0], 'Hooks', json_encode($hooks));
-                IPS_ApplyChanges($ids[0]);
-                return;
-            }
-        }
-        $hooks[] = ['Hook' => $hook, 'TargetID' => $this->InstanceID];
-        IPS_SetProperty($ids[0], 'Hooks', json_encode($hooks));
-        IPS_ApplyChanges($ids[0]);
     }
 }

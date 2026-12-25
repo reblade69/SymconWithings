@@ -14,11 +14,11 @@ Withings sends the events "in bed" (appli 50) and "out of bed" (appli 51) to a S
 - OAuth2 login via a browser link, tokens are refreshed automatically
 - Daily: refresh access and check/recreate subscriptions at Withings
 - Late, older notifications are ignored
-- Webhook is registered in WebHook Control automatically
+- Webhook is registered automatically
 
 ## Requirements
 
-- IP-Symcon 6.0 or later
+- IP-Symcon 8.1 or later
 - **Symcon Connect** active (for the OAuth redirect)
 - Withings Sleep / Sleep Analyzer set up in the Withings app
 - A free developer account at [developer.withings.com](https://developer.withings.com)
@@ -41,7 +41,7 @@ Withings sends the events "in bed" (appli 50) and "out of bed" (appli 51) to a S
 | Field | Meaning |
 |---|---|
 | Client-ID / Secret | from the Withings app |
-| Webhook | default `/hook/withings` |
+| Webhook | default `/hook/withings`. No other module or script may use this address |
 | Callback URL for notifications | empty = Connect URL + webhook. With a relay, its URL, e.g. `https://withings.example.com/` |
 | Persons | one name per person. Several rows with the same name = several extra variables for that person |
 
@@ -79,7 +79,7 @@ Withings checks the callback URL with a `HEAD` request before subscribing. The S
    `WSS_ImportState(<InstanceID>, GetValueString(<VariableID>));`
 3. When applied, the instance takes over the webhook `/hook/withings`. Disable the script's weekly timer.
 
-Rollback: point `/hook/withings` back to the script in WebHook Control and re-enable its timer.
+Rollback: delete the instance, point `/hook/withings` back to the script in WebHook Control and re-enable its timer.
 
 ## Troubleshooting
 
@@ -87,6 +87,13 @@ Rollback: point `/hook/withings` back to the script in WebHook Control and re-en
 - "Token-Fehler": check the secret or log the person in again.
 - "Abo … fehlgeschlagen": is the callback URL reachable from outside and does it answer `HEAD` with 200?
 - "Meldung für unbekannten Withings-Benutzer": the person is not (or no longer) logged in.
+
+## Changes
+
+| Version | Change |
+|---|---|
+| 1.1 | Requires Symcon 8.1. The webhook is registered with the Symcon function intended for it; the module no longer changes WebHook Control itself. Logins and variables are kept. Update via **Modules**, do not replace the files by hand. |
+| 1.0 | First version |
 
 ## Origin
 
