@@ -21,6 +21,7 @@ Withings schickt die Ereignisse „ins Bett“ (appli 50) und „aus dem Bett“
 9. [Withings verlangt HEAD: Relais](#withings-verlangt-head-relais)
 10. [Umstieg vom Skript](#umstieg-vom-skript)
 11. [Fehlersuche](#fehlersuche)
+12. [Haftungsausschluss](#haftungsausschluss)
 
 ---
 
@@ -137,3 +138,18 @@ Zurück: im WebHook Control `/hook/withings` wieder auf das Skript stellen und d
 - „Token-Fehler“ im Status: Secret prüfen oder Person neu anmelden.
 - „Abo … fehlgeschlagen“: Callback-URL von außen erreichbar? Antwortet sie auf `HEAD` mit 200?
 - „Meldung für unbekannten Withings-Benutzer“: Person ist nicht (mehr) angemeldet.
+
+## Haftungsausschluss
+
+Die Nutzung dieses Moduls erfolgt **auf eigene Gefahr**. Die Software wird „wie besehen“ (*as is*)
+bereitgestellt, **ohne jede Gewährleistung oder Garantie**, weder ausdrücklich noch stillschweigend,
+insbesondere nicht für Funktionsfähigkeit, Fehlerfreiheit oder Eignung für einen bestimmten Zweck.
+
+Soweit gesetzlich zulässig, übernehmen die Autoren **keine Haftung** für Schäden jeglicher Art, die
+aus der Nutzung oder Nichtnutzung des Moduls entstehen – etwa Abstürze, Fehlfunktionen oder
+Datenverlust in IP-Symcon, falsche, verspätete oder ausbleibende Bett-Meldungen oder daraus ausgelöste
+Automationen. Das Modul ist kein Medizinprodukt und nicht zur Überwachung von Personen geeignet. Bitte
+vor der Installation ein Backup der Symcon-Installation anlegen.
+
+Dies ist kein offizielles Produkt von Withings, der Symcon GmbH oder von Anthropic.
+Alle genannten Marken gehören ihren jeweiligen Inhabern.

@@ -87,3 +87,18 @@ Rollback: point `/hook/withings` back to the script in WebHook Control and re-en
 - "Token-Fehler": check the secret or log the person in again.
 - "Abo … fehlgeschlagen": is the callback URL reachable from outside and does it answer `HEAD` with 200?
 - "Meldung für unbekannten Withings-Benutzer": the person is not (or no longer) logged in.
+
+## Disclaimer
+
+Use this module **at your own risk**. The software is provided "as is", **without warranty of any
+kind**, express or implied, including but not limited to the warranties of merchantability, fitness
+for a particular purpose and non-infringement.
+
+To the extent permitted by law, the authors accept **no liability** for any damage arising from the
+use of, or inability to use, this module – such as crashes, malfunctions or data loss in IP-Symcon,
+wrong, delayed or missing bed events, or automations triggered by them. This module is not a medical
+device and is not suitable for monitoring people. Please back up your Symcon installation before
+installing.
+
+This is not an official product of Withings, Symcon GmbH or Anthropic. All trademarks belong to their
+respective owners.
