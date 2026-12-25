@@ -145,6 +145,7 @@ Zurück: die Instanz löschen, im WebHook Control `/hook/withings` wieder auf da
 
 | Version | Änderung |
 |---|---|
+| 1.1.1 | Fehler behoben: Symcon hat Version 1.1 wegen einer fehlenden Angabe in `module.json` nicht geladen. |
 | 1.1 | Benötigt Symcon 8.1. Der Webhook wird über die dafür vorgesehene Symcon-Funktion angemeldet, das Modul ändert das WebHook Control nicht mehr selbst. Anmeldungen und Variablen bleiben erhalten. |
 | 1.0 | Erste Version |
 
