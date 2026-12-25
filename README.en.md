@@ -32,6 +32,8 @@ Withings sends the events "in bed" (appli 50) and "out of bed" (appli 51) to a S
 
 ## Installation
 
+> **Important:** Back up your Symcon system before installing.
+
 1. Console → **Core Instances → Modules → Add**
 2. URL: `https://github.com/reblade69/SymconWithings`
 3. Create instance: **Add object → Instance → "Withings Sleep (Bett-Erkennung)"**
