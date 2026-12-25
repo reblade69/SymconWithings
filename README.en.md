@@ -1,5 +1,8 @@
 # SymconWithings
 
+> [!CAUTION]
+> **Always back up your Symcon system before installing!**
+
 [Deutsch](README.md) | **English**
 
 IP-Symcon module for **Withings Sleep / Sleep Analyzer**: detects when a person **gets into and out of bed** – directly via the Withings API, **without IFTTT**.

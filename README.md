@@ -1,5 +1,8 @@
 # SymconWithings
 
+> [!CAUTION]
+> **Vor der Installation unbedingt ein Backup des Symcon-Systems erstellen!**
+
 **Deutsch** | [English](README.en.md)
 
 IP-Symcon-Modul für **Withings Sleep / Sleep Analyzer**: Erkennt, wann eine Person **ins Bett geht und wieder aufsteht** – direkt über die Withings-API, **ohne IFTTT**.
